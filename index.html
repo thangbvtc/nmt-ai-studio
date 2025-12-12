@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NMT AI Studio & Media Hub – Bảo Việt Ecosystem</title>
+    
+    <!-- Fonts: Roboto for professional look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons: Lucide (Lightweight & Modern) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --bv-blue: #2A79C0;
+            --bv-gold: #DFA10A;
+            --bv-gold-hover: #c48e08;
+            --text-dark: #333333;
+            --text-gray: #555555;
+            --bg-light: #f4f8fb;
+            --white: #ffffff;
+            --shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.5;
+            padding-bottom: 40px;
+        }
+
+        /* --- Header --- */
+        header {
+            background-color: var(--bv-blue);
+            color: var(--white);
+            padding: 2.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(42, 121, 192, 0.3);
+            background-image: linear-gradient(135deg, #2A79C0 0%, #1e5c94 100%);
+        }
+
+        .header-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.95;
+            font-weight: 300;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* --- Main Container --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 1rem;
+        }
+
+        /* --- Section Styling --- */
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.3rem;
+            color: var(--bv-blue);
+            margin: 2rem 0 1.25rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e0e0e0;
+            font-weight: 700;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+            color: var(--bv-gold);
+            width: 24px;
+            height: 24px;
+        }
+
+        /* --- Grid Layout --- */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr; /* Mobile */
+            gap: 1rem;
+        }
+
+        @media (min-width: 600px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr); /* Tablet small */
+            }
+        }
+
+        @media (min-width: 900px) {
+            .grid {
+                grid-template-columns: repeat(3, 1fr); /* Tablet/Laptop */
+            }
+        }
+
+        @media (min-width: 1100px) {
+            .grid {
+                grid-template-columns: repeat(4, 1fr); /* Desktop - 4 columns */
+            }
+        }
+
+        /* --- Card Design --- */
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            height: 100%;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 100px;
+            background-color: #eaf4fd;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-image img {
+            transform: scale(1.05);
+        }
+
+        .card-icon-badge {
+            position: absolute;
+            bottom: -16px;
+            right: 12px;
+            width: 32px;
+            height: 32px;
+            background-color: var(--bv-gold);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 5px rgba(0,0,0,0.15);
+            z-index: 2;
+        }
+        
+        .card-icon-badge svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .card-content {
+            padding: 1rem;
+            padding-top: 1.25rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--bv-blue);
+            font-weight: 700;
+            line-height: 1.3;
+            min-height: 2.6em;
+        }
+
+        .card p {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+            flex-grow: 1; 
+            line-height: 1.4;
+        }
+
+        .btn {
+            display: inline-block;
+            text-align: center;
+            background-color: var(--white);
+            color: var(--bv-blue);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            width: 100%;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+            border: 1px solid var(--bv-blue);
+        }
+
+        .btn:hover {
+            background-color: var(--bv-blue);
+            color: var(--white);
+        }
+        
+        .btn-gold {
+            background-color: var(--bv-gold);
+            color: #000;
+            border: 1px solid var(--bv-gold);
+        }
+        
+        .btn-gold:hover {
+            background-color: var(--bv-gold-hover);
+            border-color: var(--bv-gold-hover);
+            color: #fff;
+        }
+
+        /* Decorative promo cards */
+        .promo-card {
+            border: none;
+            box-shadow: none;
+            background: transparent;
+            pointer-events: none;
+            height: 100%;
+            min-height: 100%;
+        }
+        
+        .promo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            opacity: 0.9;
+        }
+
+        .desktop-only {
+            display: none;
+        }
+
+        @media (min-width: 1100px) {
+            .desktop-only {
+                display: block;
+            }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: var(--text-gray);
+            font-size: 0.8rem;
+            border-top: 1px solid #e0e0e0;
+            padding-top: 1.5rem;
+        }
+
+        footer strong {
+            color: var(--bv-blue);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <h1>NMT AI Studio & Media Hub <br> Bảo Việt Ecosystem</h1>
+            <p class="subtitle">Trung tâm tập hợp các App tạo ảnh, Trợ lý AI và công cụ sáng tạo do NMT xây dựng.</p>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- SECTION 1: MEDIA ASSISTANTS (3 ITEMS + 1 DECOR) -->
+        <div class="section-title">
+            <i data-lucide="pen-tool"></i>
+            I. NMT AI Media Assistants
+        </div>
+        
+        <div class="grid">
+            <!-- Item 1: Product Media Writer -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="https://placehold.co/400x200/1e5c94/FFFFFF?text=Product+Media+Writer" alt="Product Writer">
+                    <div class="card-icon-badge"><i data-lucide="file-text"></i></div>
+                </div>
+                <div class="card-content">
+                    <h3>NMT Product Media Writer</h3>
+                    <p>Trợ lý viết nội dung truyền thông, quảng cáo sản phẩm sắc sảo và thu hút.</p>
+                    <a href="https://gemini.google.com/gem/1zY3YFJRBUtQNqeE8Y4w5iXI6cW6oROg5?usp=sharing" 
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn btn-gold">Launch App</a>
+                </div>
+            </div>
+
+            <!-- Item 2: BVAI Songwriter -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="https://placehold.co/400x200/DFA10A/333333?text=BVAI+Songwriter" alt="Songwriter">
+                    <div class="card-icon-badge"><i data-lucide="music"></i></div>
+                </div>
+                <div class="card-content">
+                    <h3>NMT BVAI Songwriter</h3>
+                    <p>Trợ lý viết lời bài hát (Lyrics) mang đậm bản sắc và tinh thần Bảo Việt.</p>
+                    <a href="https://chatgpt.com/g/g-68ef496d3bdc81919bd6ea3bc96866fe-bvai-songwriter-tro-ly-sang-tac-nhac-ai-bao-viet"
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn btn-gold">Launch App</a>
+                </div>
+            </div>
+
+            <!-- Item 3: Love Lyrics Mentor -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="https://placehold.co/400x200/FF6B6B/FFFFFF?text=Love+Lyrics+Mentor" alt="Love Lyrics">
+                    <div class="card-icon-badge"><i data-lucide="heart"></i></div>
+                </div>
+                <div class="card-content">
+                    <h3>NMT Love Lyrics Mentor</h3>
+                    <p>Trợ lý chuyên viết lời bài hát chủ đề tình yêu lãng mạn và cảm xúc.</p>
+                    <a href="https://chatgpt.com/g/g-68f231e569b08191b774183d4349e0fb-lyrics-mentor-by-nguyen-manh-thang"
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn btn-gold">Launch App</a>
+                </div>
+            </div>
+
+            <!-- Decorative image (Piano) -->
+            <div class="card promo-card desktop-only">
+                <img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=800&q=80" 
+                     alt="Luxury Piano Illustration">
+            </div>
+        </div>
+
+        <!-- SECTION 2: VISUAL STUDIO (6 ITEMS + 2 DECOR) -->
+        <div class="section-title">
+            <i data-lucide="image"></i>
+            II. NMT AI Visual Studio
+        </div>
+
+        <div class="grid">
+            <!-- Item 1: Brand Image Creator -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="https://placehold.co/400x200/2A79C0/FFFFFF?text=Brand+Image+Creator" alt="Brand Image Creator">
+                    <div class="card-icon-badge"><i data-lucide="palette"></i></div>
+                </div>
+                <div class="card-content">
+                    <h3>NMT Brand Image Creator</h3>
+                    <p>Trợ lý tạo ảnh chuyên nghiệp tuân thủ nhận diện thương hiệu Bảo Việt.</p>
+                    <a href="https://gemini.google.com/gem/1qq0mKwIRyXS_M_RDYT3U9gHGRkb5YbAh?usp=sharing"
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn">Open Studio</a>
+                </div>
+            </div>
+
+            <!-- Item 2: Uniform Creator -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="https://placehold.co/400x200/2A79C0/FFFFFF?text=Uniform+Creator" alt="Uniform Creator">
+                    <div class="card-icon-badge"><i data-lucide="shirt"></i></div>
+                </div>
+                <div class="card-content">
+                    <h3>NMT Uniform Creator</h3>
+                    <p>App tạo ảnh nhân viên mặc đồng phục Bảo Việt chuẩn chỉnh.</p>
+                    <a href="https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221JVFmknUZdnrujuGQBHmlsWcmwIq1eGJ2%22%5D,%22action%22:%22open%22,%22userId%22:%22100625648922918076523%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn">Open Studio</a>
+                </div>
+            </div>
+
+            <!-- Item 3: Christmas 2026 -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="https://placehold.co/400x200/228B22/FFFFFF?text=Christmas+2026" alt="Christmas Studio">
+                    <div class="card-icon-badge"><i data-lucide="snowflake"></i></div>
+                </div>
+                <div class="card-content">
+                    <h3>NMT Christmas 2026 Studio</h3>
+                    <p>Sáng tạo hình ảnh không khí Giáng sinh 2026 ấm áp và rực rỡ.</p>
+                    <a href="https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%22121iX0aiwPLGzBRX3G7cKzwne9ce0_Q-z%22%5D,%22action%22:%22open%22,%22userId%22:%22100625648922918076523%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn">Open Studio</a>
+                </div>
+            </div>
+
+            <!-- Item 4: Teacher’s Day -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="https://placehold.co/400x200/FF9800/FFFFFF?text=Teachers+Day" alt="Teachers Day">
+                    <div class="card-icon-badge"><i data-lucide="book-open"></i></div>
+                </div>
+                <div class="card-content">
+                    <h3>NMT Teacher’s Day Studio</h3>
+                    <p>Tạo ảnh tri ân và kỷ niệm ngày Nhà giáo Việt Nam ý nghĩa.</p>
+                    <a href="https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221UrtQQg7Btk9LsLaeEEVAD6A-PzxKqIOs%22%5D,%22action%22:%22open%22,%22userId%22:%22100625648922918076523%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn">Open Studio</a>
+                </div>
+            </div>
+
+            <!-- Item 5: Outdoor Couple -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="https://placehold.co/400x200/4CAF50/FFFFFF?text=Outdoor+Couple" alt="Outdoor Couple">
+                    <div class="card-icon-badge"><i data-lucide="sun"></i></div>
+                </div>
+                <div class="card-content">
+                    <h3>NMT Outdoor Couple Studio</h3>
+                    <p>App tạo ảnh cặp đôi đi dã ngoại, du lịch ngoại cảnh tự nhiên.</p>
+                    <a href="https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2217Ut1mcoB-KqjNoiuHRVJB8aURNQlYfpP%22%5D,%22action%22:%22open%22,%22userId%22:%22100625648922918076523%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn">Open Studio</a>
+                </div>
+            </div>
+
+            <!-- Item 6: Wedding Fusion -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="https://placehold.co/400x200/E91E63/FFFFFF?text=Wedding+Fusion" alt="Wedding Fusion">
+                    <div class="card-icon-badge"><i data-lucide="gem"></i></div>
+                </div>
+                <div class="card-content">
+                    <h3>NMT Wedding Fusion Studio</h3>
+                    <p>Công cụ ghép và tạo ảnh cưới nghệ thuật cho các cặp đôi.</p>
+                    <a href="https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221lhquHNbI9C_wmOWJOtI7QoUniP-2Evdc%22%5D,%22action%22:%22open%22,%22userId%22:%22100625648922918076523%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn">Open Studio</a>
+                </div>
+            </div>
+
+            <!-- Decorative image 1 -->
+            <div class="card promo-card desktop-only">
+                <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80" 
+                     alt="Oil Painting Tools & Palette">
+            </div>
+
+            <!-- Decorative image 2 -->
+            <div class="card promo-card desktop-only">
+                <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=600&q=80" 
+                     alt="Beautiful Landscape Oil Painting">
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 <strong>NMT AI Studio</strong>. Developed for Bao Viet Ecosystem.</p>
+        </footer>
+
+    </div>
+
+    <!-- Script to render icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
